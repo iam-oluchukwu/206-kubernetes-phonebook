@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phonebook</title>
+<h1>Phonebook · {{ mode|title }}</h1>
+{% if message %}<p role="status">{{ message }}</p>{% endif %}
+{% if mode == 'search' %}
+<form method="post">
+  <label>Name <input name="name" maxlength="100"></label>
+  <button>Search</button>
+</form>
+{% if rows is not none %}
+  {% if rows %}<ul>{% for name, number in rows %}<li>{{ name }} · {{ number }}</li>{% endfor %}</ul>
+  {% else %}<p>No contacts found.</p>{% endif %}
+{% endif %}
+{% else %}
+{% for action in ('add', 'update', 'delete') %}
+<form method="post" action="/{{ action }}">
+  <h2>{{ action|title }} contact</h2>
+  <label>Name <input name="name" maxlength="100" required></label>
+  {% if action != 'delete' %}
+  <label>Phone number <input name="number" inputmode="numeric" maxlength="30" required></label>
+  {% endif %}
+  <button>{{ action|title }}</button>
+</form>
+{% endfor %}
+{% endif %}
+</html>
